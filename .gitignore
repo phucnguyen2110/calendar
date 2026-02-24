@@ -1,0 +1,17 @@
+# Agent & IDE
+.agent/
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Production
+dist/
+build/
+.vercel/
+.netlify/

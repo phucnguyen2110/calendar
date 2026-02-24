@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="description" content="Nhắc nhở ngày quan trọng: sinh nhật, ngày lễ và sự kiện cá nhân" />
+    <title>Nhớ Ngày Quan Trọng</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0f'/><path d='M50 25 L75 50 L50 75 L25 50 Z' fill='%23FF6B35'/><circle cx='50' cy='50' r='8' fill='%23FFB800'/></svg>" />
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0f'/><path d='M50 25 L75 50 L50 75 L25 50 Z' fill='%23FF6B35'/><circle cx='50' cy='50' r='8' fill='%23FFB800'/></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">NHẮC NGÀY</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="btn-notify" title="Bật thông báo" aria-label="Bật thông báo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                </button>
+                <button class="btn-icon" id="btn-add" title="Thêm sự kiện" aria-label="Thêm sự kiện">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+        <!-- Today banner -->
+        <section class="today-banner" id="today-banner">
+            <div class="today-label">HÔM NAY</div>
+            <div class="today-date" id="today-date">--</div>
+        </section>
+
+        <!-- Urgent alerts -->
+        <section class="alerts-section" id="alerts-section" style="display:none">
+            <div class="section-header">
+                <span class="section-tag urgent">● KHẨN</span>
+                <h2 class="section-title">Cần nhắc ngay</h2>
+            </div>
+            <div class="events-list" id="alerts-list"></div>
+        </section>
+
+        <!-- Upcoming events -->
+        <section class="upcoming-section">
+            <div class="section-header">
+                <span class="section-tag">◆ SẮP TỚI</span>
+                <h2 class="section-title">Sự kiện sắp đến</h2>
+            </div>
+            <div class="events-list" id="upcoming-list">
+                <div class="empty-state" id="empty-upcoming">
+                    <div class="empty-icon">◈</div>
+                    <p>Chưa có sự kiện nào</p>
+                    <p class="empty-sub">Nhấn + để thêm ngày quan trọng</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Holidays section -->
+        <section class="holidays-section">
+            <div class="section-header">
+                <span class="section-tag holiday">★ NGÀY LỄ</span>
+                <h2 class="section-title">Ngày lễ trong năm</h2>
+            </div>
+            <div class="events-list" id="holidays-list"></div>
+        </section>
+
+        <!-- My events section -->
+        <section class="my-events-section">
+            <div class="section-header">
+                <span class="section-tag personal">♥ CÁ NHÂN</span>
+                <h2 class="section-title">Sự kiện của tôi</h2>
+                <button class="btn-mini" id="btn-add-inline">+ Thêm</button>
+            </div>
+            <div class="events-list" id="my-events-list">
+                <div class="empty-state" id="empty-personal">
+                    <div class="empty-icon">♡</div>
+                    <p>Chưa có sự kiện cá nhân</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Event Modal -->
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+        style="display:none">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Thêm sự kiện</h3>
+                <button class="btn-icon modal-close" id="modal-close" aria-label="Đóng">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <form class="modal-form" id="event-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="event-name">Tên sự kiện *</label>
+                    <input class="form-input" type="text" id="event-name" placeholder="Vd: Sinh nhật bạn An" required
+                        maxlength="80" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="event-type">Loại sự kiện</label>
+                    <div class="select-wrapper">
+                        <select class="form-input form-select" id="event-type">
+                            <option value="birthday">🎂 Sinh nhật</option>
+                            <option value="anniversary">💕 Kỷ niệm</option>
+                            <option value="meeting">📅 Cuộc hẹn</option>
+                            <option value="deadline">⚡ Deadline</option>
+                            <option value="other">◈ Khác</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label class="form-label" for="event-day">Ngày *</label>
+                        <input class="form-input" type="number" id="event-day" min="1" max="31" placeholder="DD"
+                            required />
+                    </div>
+                    <div class="form-group flex-1">
+                        <label class="form-label" for="event-month">Tháng *</label>
+                        <input class="form-input" type="number" id="event-month" min="1" max="12" placeholder="MM"
+                            required />
+                    </div>
+                    <div class="form-group flex-1">
+                        <label class="form-label" for="event-year">Năm</label>
+                        <input class="form-input" type="number" id="event-year" min="1900" max="2100"
+                            placeholder="YYYY (nếu có)" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="event-remind">Nhắc trước</label>
+                    <div class="select-wrapper">
+                        <select class="form-input form-select" id="event-remind">
+                            <option value="1">1 ngày trước</option>
+                            <option value="3">3 ngày trước</option>
+                            <option value="7" selected>7 ngày trước</option>
+                            <option value="14">14 ngày trước</option>
+                            <option value="30">30 ngày trước</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="event-note">Ghi chú</label>
+                    <textarea class="form-input form-textarea" id="event-note" placeholder="Ghi chú thêm..." rows="2"
+                        maxlength="200"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="btn-cancel">Huỷ</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save">Lưu sự kiện</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+    <!-- Notification permission banner -->
+    <div class="notify-banner" id="notify-banner" style="display:none">
+        <div class="notify-banner-content">
+            <span>🔔 Bật thông báo để không bỏ lỡ ngày quan trọng</span>
+            <div class="notify-banner-actions">
+                <button class="btn btn-primary btn-sm" id="btn-allow-notify">Bật ngay</button>
+                <button class="btn btn-ghost btn-sm" id="btn-dismiss-notify">Bỏ qua</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
